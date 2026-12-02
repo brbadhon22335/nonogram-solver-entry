@@ -971,8 +971,11 @@ function gridToText(grid, W, H) {
 // ---------------------------------------------------------------------------
 
 function main() {
-  const inputDir = process.argv[2] || "/input";
-  const outputDir = process.argv[3] || "/output";
+  // The grader's container leaves both env vars unset (real /input and
+  // /output mounts); a run on this machine sets them (grade-local's process
+  // driver). Command-line args override both, for local testing.
+  const inputDir = process.argv[2] || process.env.MAKEFUN_INPUT_DIR || "/input";
+  const outputDir = process.argv[3] || process.env.MAKEFUN_OUTPUT_DIR || "/output";
   for (const id of IDS) {
     const puzzlePath = join(inputDir, id, "puzzle.txt");
     if (!existsSync(puzzlePath)) continue;
